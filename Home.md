@@ -30,7 +30,7 @@ Los umbrales de alerta del sistema se mantienen alineados con la Resolución 225
  
 ---
 
-## 2. Tipo de Red Seleccionada (protocolo capa 2)
+## 2. Tipo de Red Seleccionada
 
 Para resolver el problema de conectividad de múltiples nodos distribuidos en una zona urbana y periurbana como el municipio de Chía —cuya zona urbana abarca aproximadamente 20 km²— se analizaron diferentes alternativas tanto a nivel de topología de red como de tecnologías de comunicación disponibles para IoT de bajo consumo.
 
@@ -48,7 +48,7 @@ Considerando todos estos factores, se optó por utilizar la tecnología **LoRaWA
 
 ---
 
-## 3. Incorporación de MQTT (capa 3)
+## 3. Incorporación de MQTT
 
 Dentro del desafío propuesto, MQTT permite resolver de forma directa las dos principales restricciones del sistema: el consumo energético de los nodos y la arquitectura distribuida con múltiples dispositivos publicando información simultáneamente.
 
@@ -82,6 +82,30 @@ El servidor de red se encarga de recibir los paquetes provenientes de los gatewa
 En el diseño propuesto, el principal suscriptor de los topics MQTT será el servidor que aloja la **plataforma IoT**, en la cual se podrá visualizar la información histórica, actual y resumida de la calidad del aire en cada uno de los puntos donde se encuentren instalados los dispositivos de medición. Esta plataforma será accesible públicamente a través de Internet mediante el protocolo HTTPS, de modo que pueda ser consultada tanto por las autoridades locales como por la comunidad en general. En este diseño se asume que los gateways estarán ubicados en zonas donde exista conexión a Internet, por ejemplo mediante WiFi.
 
 Dentro de este flujo de datos se identifican varios actores importantes en la capa de conectividad, para los cuales es necesario seleccionar tecnologías específicas que cumplan los roles definidos en la arquitectura del sistema. A continuación, se describen y justifican las tecnologías escogidas para cada uno de estos componentes.
+
+### Dispositivo Gateway: Raspberry Pi 
+
+La Raspberry Pi fue seleccionada como dispositivo gateway por su amplio ecosistema de soporte para despliegues LoRaWAN autoalojados y su compatibilidad nativa con HATs de concentrador LoRa (como el RAK2287 o el RAK5146), lo que permite construir un gateway completo sin recurrir a hardware propietario de mayor costo, alineándose con el criterio principal de diseño de bajo costo. Desde el punto de vista del software, ejecuta Ubuntu Server LTS de forma nativa, garantizando compatibilidad directa con el chirpstack-gateway-bridge, componente encargado de recibir los paquetes UDP del concentrador LoRa y reenviarlos al servidor de red ChirpStack vía MQTT, eliminando la necesidad de middleware adicional. Dado que el gateway opera desde un punto fijo con acceso a la red eléctrica, su consumo (~3–5 W) no representa una restricción, a diferencia de los nodos WSN donde la eficiencia energética es crítica. 
+
+### Servidor de red: ChirpStack 
+
+Se seleccionó ChirpStack principalmente porque, al ser open source y autoalojado, elimina los costos recurrentes de suscripción que afectarían la escalabilidad de la red cuando se desplieguen nuevos nodos [5]. Además, se consideró que su integración nativa con MQTT permitiría que los paquetes LoRaWAN lleguen directamente al broker sin middleware adicional, y su arquitectura modular facilita el mantenimiento independiente de cada componente. La alternativa más cercana era The Things Network (TTN), que aunque es gratuita y más sencilla de configurar al ser cloud, impone un límite de 30 uplinks por minuto por gateway que podría convertirse en un problema al escalar la red. The Things Stack CE también fue considerado, pero ChirpStack ofrece mayor control sobre la infraestructura al ser completamente autoalojable [5]. 
+
+### Broker MQTT: Mosquitto 
+
+Mosquitto es la opción más coherente con el criterio de bajo costo y simplicidad. Su baja huella en memoria le permite ejecutarse en el mismo servidor que aloja ChirpStack y ThingsBoard sin requerir instancias adicionales, y su instalación vía Docker es directa. El volumen de mensajes real del sistema —una red de entre 5 y 20 nodos transmitiendo cada 15 a 60 minutos— está muy por debajo de su capacidad, por lo que no se justifica recurrir a soluciones más complejas. Otra alternativa fue EMQX, que ofrece clustering para millones de conexiones y reglas SQL avanzadas, capacidades que simplemente exceden las necesidades del proyecto e introducen una complejidad de configuración innecesaria. NanoMQ es igualmente ligero, pero su comunidad y documentación son considerablemente más limitadas que las de Mosquitto. 
+
+### Plataforma IoT: Grafana + InfluxDB 
+
+Grafana con InfluxDB es la opción más coherente porque los datos del sistema son por naturaleza series temporales puras, exactamente el caso de uso para el que ambas herramientas fueron diseñadas. Su integración mediante Telegraf —que se suscribe directamente a los topics de Mosquitto y escribe en InfluxDB sin código adicional— mantiene la arquitectura simple. Adicionalmente, dado que la plataforma será consultada tanto por autoridades como por la comunidad, la calidad visual de sus dashboards es un factor relevante; desde la versión 8, su motor de alertas permite definir reglas por umbral y enviar notificaciones vía correo o webhook, cubriendo completamente el requerimiento de alertar cuando se superan los umbrales de PM2.5 o gas [6]. ThingsBoard CE fue la principal alternativa, pero sus capacidades diferenciales —gestión de activos, aprovisionamiento de dispositivos, control OTA— no tienen aplicación en este proyecto. Asumir esa complejidad operativa sin aprovecharla contradice directamente el criterio de bajo costo y simplicidad. 
+
+### Proveedor Cloud: Oracle Cloud 
+
+En cuanto a los posibles proveedores para montar el servidor en la nube, se escogió Oracle, el cual ofrece el free tier más generoso del mercado para cargas de trabajo pequeñas. AWS EC2 y Google Cloud tienen free tiers, pero son instancias muy limitadas (t2.micro / e2-micro con 1 GB RAM) y el almacenamiento y la transferencia de datos empiezan a generar costos rápidamente. 
+
+### Sistema Operativo: Ubuntu Server (LTS) 
+
+Es el estándar para este tipo de despliegue. Toda la documentación oficial de ChirpStack, Mosquitto, InfluxDB y Grafana tiene instrucciones específicas para Ubuntu, los paquetes Docker están optimizados para él, y el soporte LTS garantiza actualizaciones de seguridad hasta 2029 sin necesidad de migrar el servidor. No hay razón técnica para considerar otra alternativa en este contexto.
 
 ---
  
