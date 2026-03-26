@@ -79,8 +79,10 @@ A priori se plantea que el único suscriptor de los topics creados para la soluc
  
 Dentro de este flujo de datos se logran identificar varios actores importantes en la capa de conectividad para los cuales se hace necesario definir la tecnología necesaria que cumpla dichos roles. Se prosigue a listar los actores identificados, describir y justificar la tecnología escogida para cada uno de estos.
  
-### Dispositivo Gateway: Raspberry Pi
- 
+### Dispositivo Gateway: Raspberry Pi 
+
+La Raspberry Pi fue seleccionada como dispositivo gateway por su amplio ecosistema de soporte para despliegues LoRaWAN autoalojados y su compatibilidad nativa con HATs de concentrador LoRa (como el RAK2287 o el RAK5146), lo que permite construir un gateway completo sin recurrir a hardware propietario de mayor costo, alineándose con el criterio principal de diseño de bajo costo. Desde el punto de vista del software, ejecuta Ubuntu Server LTS de forma nativa, garantizando compatibilidad directa con el chirpstack-gateway-bridge, componente encargado de recibir los paquetes UDP del concentrador LoRa y reenviarlos al servidor de red ChirpStack vía MQTT, eliminando la necesidad de middleware adicional. Dado que el gateway opera desde un punto fijo con acceso a la red eléctrica, su consumo (~3–5 W) no representa una restricción, a diferencia de los nodos WSN donde la eficiencia energética es crítica.
+
 ### Servidor de red: ChirpStack
  
 Se seleccionó ChirpStack principalmente porque, al ser open source y autoalojado, elimina los costos recurrentes de suscripción que afectarían la escalabilidad de la red cuando se desplieguen nuevos nodos [5]. Además, se consideró que su integración nativa con MQTT permitiría que los paquetes LoRaWAN lleguen directamente al broker sin middleware adicional, y su arquitectura modular facilita el mantenimiento independiente de cada componente.
