@@ -218,6 +218,10 @@ Esta zona representa la infraestructura de servidor en la nube, que en el diseñ
 ### Zona 3 — Zona Usuarios / Autoridades
  
 Esta zona representa el extremo de consumo de la información, donde las autoridades locales y la comunidad pueden consultar el estado de calidad del aire. Se configuró un router denominado **Router1** conectado al switch central, y un equipo PC denominado **PC_Monitor** conectado a Router1. Este equipo ejecuta un cliente MQTT que se suscribe a los topics publicados por los MCU, simulando la visualización de datos que en el sistema real realizaría Grafana.
+
+__Imagen de simulación:__
+<img width="1061" height="670" alt="image" src="https://github.com/user-attachments/assets/c405f05f-c455-4d3b-ac16-ddc66e76168e" />
+
  
 ---
  
