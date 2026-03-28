@@ -26,8 +26,6 @@ Las variables ambientales medidas por cada nodo de la red son las mismas definid
  
 Los umbrales de alerta del sistema se mantienen alineados con la Resolución 2254 de 2017 del Ministerio de Ambiente y Desarrollo Sostenible [1] y con el Índice Bogotano de Calidad del Aire y Riesgo en Salud (IBOCA), establecido por la Resolución 02840 de 2023 [2]. De acuerdo con el IBOCA, el sistema activa una alerta cuando la concentración de PM2.5 supera los 35,5 µg/m³, valor correspondiente al inicio del nivel Naranja (Alerta Fase 1), primer umbral con efectos documentados en salud para grupos vulnerables. El desempeño del sensor PMS5003 para PM10 no se utiliza como variable de decisión, dado que estudios previos reportan para esta variable un coeficiente de determinación R² = 0,630 respecto a instrumentos de referencia, lo que lo limita a un uso meramente orientativo [4].
  
-> [Descripción breve de qué hace la capa de red, por qué se necesita y cómo extiende el prototipo del corte 1 hacia un sistema distribuido (WSN). Justificación de por qué se necesita una red de nodos y no un solo dispositivo. Descripción del proceso monitoreado (calidad del aire, PM2.5, Sabana Centro / Chía)]
- 
 ---
 
 ## 2. Tipo de Red Seleccionada
