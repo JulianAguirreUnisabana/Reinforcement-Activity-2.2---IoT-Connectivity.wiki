@@ -369,7 +369,7 @@ Las principales limitaciones identificadas en esta etapa del proyecto son:
     [En línea]. Disponible en: https://www.rfc-editor.org/rfc/rfc1035
 
 ---
-# 10. Apartado AI
+## 11. Apartado AI
  
 En esta sección están los enlaces a las conversaciones de NotebookLM, Perplexity y ChatGPT que usamos para el desarrollo del proyecto, con sus explicaciones de cómo validamos la información:
  
