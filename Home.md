@@ -83,7 +83,7 @@ Dentro de este flujo de datos se identifican varios actores importantes en la ca
 
 ### Dispositivo Gateway: Raspberry Pi 
 
-La Raspberry Pi fue seleccionada como dispositivo gateway por su amplio ecosistema de soporte para despliegues LoRaWAN autoalojados y su compatibilidad nativa con HATs de concentrador LoRa (como el RAK2287 o el RAK5146), lo que permite construir un gateway completo sin recurrir a hardware propietario de mayor costo, alineándose con el criterio principal de diseño de bajo costo. Desde el punto de vista del software, ejecuta Ubuntu Server LTS de forma nativa, garantizando compatibilidad directa con el chirpstack-gateway-bridge, componente encargado de recibir los paquetes UDP del concentrador LoRa y reenviarlos al servidor de red ChirpStack vía MQTT, eliminando la necesidad de middleware adicional. Dado que el gateway opera desde un punto fijo con acceso a la red eléctrica, su consumo (~3–5 W) no representa una restricción, a diferencia de los nodos WSN donde la eficiencia energética es crítica. 
+La Raspberry Pi fue seleccionada como dispositivo gateway por su amplio ecosistema de soporte para despliegues LoRaWAN autoalojados y su compatibilidad nativa con HATs de concentrador LoRa (como el RAK2287 o el RAK5146), lo que permite construir un gateway completo sin recurrir a hardware propietario de mayor costo, alineándose con el criterio principal de diseño de bajo costo. Desde el punto de vista del software, ejecuta Ubuntu Server LTS de forma nativa, garantizando compatibilidad directa con el chirpstack-gateway-bridge, componente encargado de recibir los paquetes del concentrador LoRa y reenviarlos al servidor de red ChirpStack vía MQTT, eliminando la necesidad de middleware adicional. Dado que el gateway opera desde un punto fijo con acceso a la red eléctrica, su consumo (~3–5 W) no representa una restricción, a diferencia de los nodos WSN donde la eficiencia energética es crítica. 
 
 ### Servidor de red: ChirpStack 
 
@@ -105,16 +105,42 @@ En cuanto a los posibles proveedores para montar el servidor en la nube, se esco
 
 Es el estándar para este tipo de despliegue. Toda la documentación oficial de ChirpStack, Mosquitto, InfluxDB y Grafana tiene instrucciones específicas para Ubuntu, los paquetes Docker están optimizados para él, y el soporte LTS garantiza actualizaciones de seguridad hasta 2029 sin necesidad de migrar el servidor. No hay razón técnica para considerar otra alternativa en este contexto.
 
+
 ---
- 
+
 ## 5. Diseño Detallado del Componente de Conectividad
- 
-- Diagrama de bloques de la arquitectura de red (topología WSN)
-- Diagrama UML de comunicación / secuencia (ciclo completo de una lectura + alerta)
-- Especificación del payload MQTT (estructura JSON, tamaño en bytes)
-- Restricciones técnicas aplicadas y cómo se cumple cada una
- 
+
+En esta sección se presentan los diagramas que describen el funcionamiento detallado del componente de conectividad del sistema IoT de monitoreo de calidad del aire, incluyendo la topología de red, el flujo completo de datos desde una medición hasta la visualización y la arquitectura integrada de hardware y software.
+
 ---
+
+### 5.1 Diagrama de la Topología de Red (Topología WSN)
+
+![Capa de Conectividad IoT-Topología de Red drawio](https://github.com/user-attachments/assets/376e0f4f-3886-42ad-8191-bbefee0e5382)
+
+>_**Descripción:**_
+>_Este diagrama muestra la topología de la red de sensores inalámbricos (WSN), donde múltiples nodos IoT con sensores ambientales se comunican mediante LoRaWAN hacia un gateway central. El gateway conecta la red de sensores con la infraestructura IP, permitiendo el envío de datos hacia los servicios en la nube para su procesamiento y almacenamiento._
+
+---
+
+### 5.2 Diagrama del Ciclo Completo de una Lectura y Generación de Alerta
+
+![Capa de Conectividad IoT - Ecosistema IoT drawio](https://github.com/user-attachments/assets/fc87f4ab-7944-4f90-87db-6563b0691874)
+
+>_**Descripción:**_
+>_Este diagrama representa el flujo completo del sistema, desde la captura de datos por los sensores, el procesamiento en el nodo IoT, la transmisión por LoRaWAN, el procesamiento en la nube, el almacenamiento en la base de datos y la visualización en dashboards. También muestra la generación de alertas cuando los valores medidos superan umbrales definidos._
+
+---
+
+### 5.3 Diagrama de Software y Hardware
+
+![Diagrama de Software y Hardware - Final](https://github.com/user-attachments/assets/b45dc7b7-9534-4a3c-9d9c-9f05cef9a975)
+
+> _**Descripción:**_
+> _Este diagrama muestra la arquitectura integrada del sistema, incluyendo los sensores y el microcontrolador ESP32, la comunicación mediante LoRaWAN hacia el gateway Raspberry Pi, el procesamiento de datos mediante ChirpStack y MQTT, el almacenamiento en InfluxDB y la visualización en Grafana accesible mediante HTTPS por los usuarios finales._
+
+---
+
  
 ## 6. Estándares de Diseño de Ingeniería Aplicados
  
@@ -141,7 +167,7 @@ Una vez que el gateway (Raspberry Pi con HAT concentrador LoRa) recibe los paque
 - **IEEE 802.3-2022** [11]: estándar para redes cableadas de área local, que ofrece mayor estabilidad y menor latencia. Es preferible cuando el gateway está instalado en una ubicación con infraestructura de red cableada disponible (edificios municipales, instituciones educativas).
 - **IEEE 802.11-2020** [12]: estándar para redes inalámbricas de área local. En el documento se indica que los gateways se ubicarán en zonas con acceso a Internet vía WiFi, por lo que la variante **IEEE 802.11n (2,4 GHz / 5 GHz)** o superior es la aplicable en la mayoría de despliegues.
  
-En cualquier caso, el protocolo de transporte subyacente es **UDP** para el puente entre el concentrador LoRa y el *chirpstack-gateway-bridge* (paquetes Semtech UDP), y **TCP** para la comunicación entre este componente y el servidor de red ChirpStack mediante MQTT interno.
+En cualquier caso, el protocolo de transporte subyacente **TCP** para la comunicación entre este componente y el servidor de red ChirpStack mediante MQTT interno.
  
 ---
  
