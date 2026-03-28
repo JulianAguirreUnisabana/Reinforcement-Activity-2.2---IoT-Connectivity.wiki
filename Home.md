@@ -274,7 +274,9 @@ A pesar de estas limitaciones, la simulación cumple su objetivo principal: demo
  
 | Integrante | Rol | Actividades |
 |---|---|---|
-| | | |
+| Brayan Presiga Sepúlveda | Investigación y documentación | Desarrollo e investigación de la wiki en sus principales apartados; investigación del ecosistema IoT y arquitectura WSN; selección y justificación del software de plataforma IoT; investigación y comparación de protocolos de red y criterios de selección tecnológica. |
+| Julián Santiago Aguirre Lara | Simulación y producción audiovisual | Diseño e implementación de la simulación en Cisco Packet Tracer; investigación de las limitaciones del simulador y definición de las representaciones abstractas adoptadas; edición y producción del video de presentación; contribución a la documentación de la wiki. |
+ 
  
 ---
  
@@ -323,3 +325,19 @@ A pesar de estas limitaciones, la simulación cumple su objetivo principal: demo
 [16] P. Mockapetris, "Domain names — implementation and specification," RFC 1035,
     IETF, Nov. 1987.
     [En línea]. Disponible en: https://www.rfc-editor.org/rfc/rfc1035
+---
+# 10. Apartado AI
+ 
+En esta sección están los enlaces a las conversaciones de NotebookLM, Perplexity y ChatGPT que usamos para el desarrollo del proyecto, con sus explicaciones de cómo validamos la información:
+ 
+1. __https://notebooklm.google.com/notebook/ee3b1f09-acb1-4286-ad10-f13fafb31a46__
+   * Investigación general teniendo en cuenta los archivos de referencias y actividades propuestas.
+ 
+2. __https://www.perplexity.ai/search/que-distancia-deberia-haber-en-l9Rgf0f_RdKHwJCBcvV6wQ?login-new=false&login-source=requestAccessLoginGate#2__
+   * investigación sobre las tecnologías de conectividad, tipologías y protocolos.
+ 
+3. __https://chatgpt.com/share/69c72dd9-d170-83e9-bfe8-0248b9d55e6c__
+   * investigación inicial sobre entendimiento de requerimientos e investigación sobre protocolos Iot de comunicación.
+ 
+4. __https://chatgpt.com/share/69c72dea-9f48-83e9-9a89-790973fb304d__
+   * Corrección de errores en el proceso de configuración de la simulación en packet tracer.
