@@ -67,7 +67,7 @@ La organización jerárquica de los topics permite que la plataforma IoT pueda s
 
 ---
 
-## 4. Ecosistema IoT Completo (lo que se va a usar)
+## 4. Ecosistema IoT Completo 
 
 Para describir el ecosistema IoT y el flujo de datos del sistema, es conveniente analizar el proceso de abajo hacia arriba, comenzando desde el punto físico donde se mide la calidad del aire hasta la visualización de la información por parte del usuario final.
 
@@ -199,7 +199,7 @@ La doble evaluación —local y en plataforma— garantiza que ante una interrup
  
 ---
  
-## 7. Validación en Cisco Packet Tracer (validación en simulación)
+## 7. Validación en Cisco Packet Tracer 
  
 ## 7.1. Descripción del Escenario Simulado
  
