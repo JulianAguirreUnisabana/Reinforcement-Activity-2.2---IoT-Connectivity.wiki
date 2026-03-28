@@ -28,6 +28,37 @@ Los umbrales de alerta del sistema se mantienen alineados con la Resolución 225
  
 ---
 
+### 1.4. Restricciones de Diseño
+
+Las restricciones de diseño definen los límites técnicos y temporales dentro de los cuales debe desarrollarse el sistema IoT de monitoreo ambiental.
+
+#### Restricciones Técnicas
+
+El sistema debe cumplir las siguientes restricciones técnicas:
+
+* El diseño debe incorporar el **protocolo MQTT** dentro del flujo de datos del sistema IoT.
+* El dispositivo IoT debe poder funcionar **como mínimo un año sin necesidad de recargar su batería**.
+* Los usuarios finales deben poder **recibir alertas** cuando se detecten niveles de toxicidad peligrosos.
+* La tecnología de comunicación debe ser capaz de **enviar al menos 1000 bytes de información** por transmisión.
+* La distancia entre cada dispositivo IoT debe estar **entre 200 m y 1 km**.
+
+#### Restricciones Temporales
+
+* El diseño, la simulación y el análisis del sistema deben estar listos **dentro de un plazo de dos semanas**.
+
+---
+
+### 1.5. Criterios de Diseño
+
+Los criterios de diseño definen las prioridades que guían las decisiones de arquitectura y selección de tecnologías.
+
+* El principal criterio de diseño es el **bajo coste del dispositivo IoT** y del ecosistema tecnológico que lo rodea.
+* Se debe priorizar la **eficiencia energética** para prolongar al máximo la autonomía del dispositivo.
+* El sistema debe ser **escalable**, permitiendo agregar nuevos dispositivos IoT sin modificar la arquitectura principal.
+* Se debe priorizar el uso de **tecnologías abiertas y ampliamente soportadas** para facilitar el mantenimiento y la integración del sistema.
+
+---
+
 ## 2. Tipo de Red Seleccionada
 
 Para resolver el problema de conectividad de múltiples nodos distribuidos en una zona urbana y periurbana como el municipio de Chía —cuya zona urbana abarca aproximadamente 20 km²— se analizaron diferentes alternativas tanto a nivel de topología de red como de tecnologías de comunicación disponibles para IoT de bajo consumo.
