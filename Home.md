@@ -279,7 +279,9 @@ Esta zona representa el extremo de consumo de la información, donde las autorid
 __Imagen de simulación:__
 <img width="1061" height="670" alt="image" src="https://github.com/user-attachments/assets/c405f05f-c455-4d3b-ac16-ddc66e76168e" />
 
- 
+ >_**Descripción:**_
+>_en la imagen muestra la vista "logical" de packet tracer de las simulación, donde cada zona esta encerada en un rectángulo marcado con su respectivo nombre. Se ve marcado cada uno de los dispositivos y sus diferentes conexiones que utilizar entre sí los dispositivos. _
+
 ---
  
 ## 7.2. Pasos de Implementación
