@@ -263,11 +263,53 @@ A pesar de estas limitaciones, la simulación cumple su objetivo principal: demo
  
 ## 8. Análisis de Resultados
  
-- ¿Se cumplieron los requisitos mínimos? (distancia, payload, consumo, alertas)
-- Hay que tener en cuenta que la validación en Cisco Packet Tracer es sobre que el flujo de datos se realice efectivamente desde los nodos o dispositivos IoT hasta el usuario final.
-- Comparación diseño esperado vs. comportamiento en simulación
-- Limitaciones identificadas y trabajo futuro
+## 8.1. Cumplimiento de Requisitos
  
+El objetivo principal de la validación en Cisco Packet Tracer era demostrar que el flujo de datos se realiza efectivamente desde los nodos IoT hasta el usuario final. Este requisito se cumplió satisfactoriamente: los tres MCU (MCU_Chia, MCU_Cajica y MCU_Zipaquira) publicaron sus mensajes en el broker Broker_MQTT, y el cliente MQTT de PC_Monitor recibió correctamente los datos de los tres nodos de forma simultánea, confirmando el funcionamiento del modelo publish/subscribe sobre la arquitectura de red diseñada.
+ 
+A continuación se evalúa el cumplimiento de los requisitos específicos del sistema:
+ 
+**Distancia y cobertura.** En la simulación, la cobertura geográfica no es una restricción modelable dado que Packet Tracer abstrae la comunicación LoRaWAN mediante conectividad IP. No obstante, el diseño sustenta técnicamente este requisito: LoRaWAN en zona urbana alcanza entre 2 y 7 km por gateway, lo cual es suficiente para cubrir el área urbana de cada municipio de Sabana Centro. La topología estrella adoptada garantiza que cada nodo transmite directamente al gateway sin depender de otros nodos, minimizando puntos de fallo.
+ 
+**Payload.** El payload definido para el sistema (≈ 50 bytes en formato JSON con las lecturas de PM2.5, gases y variables meteorológicas) se encuentra dentro del límite de 115 bytes establecido por LoRaWAN para SF9, y fue transmitido correctamente en la simulación sin fragmentación ni pérdida.
+ 
+**Consumo energético.** Este parámetro no es directamente evaluable en Packet Tracer. Sin embargo, el diseño lo aborda mediante la selección de Clase A en LoRaWAN, la frecuencia de transmisión de 15 a 60 minutos y el uso de MQTT con conexión persistente, que evita el costo de establecer una nueva conexión en cada ciclo de medición.
+ 
+**Alertas.** La lógica de alertas fue validada a nivel de flujo: los MCU publican en el topic `.../alertas` cuando se supera el umbral de 35,5 µg/m³ de PM2.5, y PC_Monitor recibe estos mensajes correctamente. La validación de los umbrales normativos (Resolución 2254/2017 e IBOCA) se realizó a nivel de diseño, dado que los payloads en la simulación contienen datos estáticos y no ejecutan la corrección higroscópica de Barkjohn et al.
+ 
+---
+ 
+## 8.2. Comparación: Diseño Esperado vs. Comportamiento en Simulación
+ 
+| Aspecto | Diseño esperado | Comportamiento en simulación |
+|---|---|---|
+| Protocolo de campo | LoRaWAN sobre modulación CSS | Conectividad IP (abstracción por limitación del simulador) |
+| Gateway | Raspberry Pi + HAT LoRa + ChirpStack | HomeGateway (GW_LoRa) con conectividad IP directa |
+| Servidor de red | ChirpStack (gestión LoRaWAN, deduplicación, OTAA) | No simulado; los MCU publican directamente en el broker |
+| Broker MQTT | Mosquitto sobre Ubuntu Server en Oracle Cloud | Servidor genérico Packet Tracer (Broker_MQTT) |
+| Plataforma IoT | InfluxDB + Grafana (dashboards, alertas, histórico) | Cliente MQTT en PC_Monitor (visualización básica de topics) |
+| Topics MQTT | Jerarquía `sabana/{municipio}/{nodo_id}/{tipo}` | Topics configurados por nodo en el código de simulación |
+| QoS | QoS 0 para datos, QoS 1 para alertas | QoS básico soportado por Packet Tracer |
+| Seguridad | TLS 1.3 (puerto 8883), autenticación ACL | No modelada en la simulación |
+ 
+A pesar de las abstracciones necesarias, el comportamiento en simulación es consistente con el diseño esperado en lo que respecta al flujo lógico de datos: los nodos publican, el broker distribuye y el cliente recibe, que es precisamente el comportamiento que la validación buscaba confirmar.
+ 
+---
+ 
+## 8.3. Limitaciones Identificadas y Trabajo Futuro
+ 
+Las principales limitaciones identificadas en esta etapa del proyecto son:
+ 
+**Ausencia de validación física de LoRaWAN.** La simulación no permite evaluar el comportamiento real de la capa física LoRa: atenuación por obstáculos urbanos, interferencias, pérdida de paquetes y efecto del Spreading Factor sobre el alcance y el consumo. Como trabajo futuro, se propone implementar un prototipo de red con al menos dos nodos ESP32 con módulos LoRa y una Raspberry Pi como gateway para validar estos parámetros en campo.
+ 
+**Cobertura de un único gateway.** En la simulación se utilizó un solo GW_LoRa. El despliegue real requiere múltiples gateways para garantizar cobertura en toda la región Sabana Centro. La planificación de su ubicación debe realizarse mediante herramientas de simulación de cobertura RF como TTN Mapper o Radio Mobile.
+ 
+**Plataforma IoT no validada.** Los componentes InfluxDB, Grafana y el motor de alertas no fueron incluidos en la simulación. Como trabajo futuro se propone desplegar el stack completo en una instancia Oracle Cloud Free Tier y conectarlo al broker Mosquitto para validar la cadena completa de almacenamiento, visualización y notificación.
+ 
+**Seguridad no modelada.** La simulación no incorpora TLS ni autenticación MQTT. En el despliegue real, la configuración de certificados y listas de control de acceso en Mosquitto es un requisito previo a cualquier puesta en producción del sistema.
+ 
+**Escalabilidad pendiente de prueba.** El diseño contempla entre 5 y 20 nodos distribuidos en múltiples municipios. La simulación valida el flujo con 3 nodos; la respuesta del sistema ante un mayor número de publicaciones simultáneas, posibles colisiones en el canal LoRa y la carga sobre el broker deben evaluarse en etapas posteriores.
+
 ---
  
 ## 9. Contribuciones del Equipo
@@ -325,6 +367,7 @@ A pesar de estas limitaciones, la simulación cumple su objetivo principal: demo
 [16] P. Mockapetris, "Domain names — implementation and specification," RFC 1035,
     IETF, Nov. 1987.
     [En línea]. Disponible en: https://www.rfc-editor.org/rfc/rfc1035
+
 ---
 # 10. Apartado AI
  
